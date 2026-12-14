@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, GraduationCap, Copy, Check, Send } from "lucide-react";
-import { personal } from "@/data/portfolio";
+import { Mail, Phone, GraduationCap, Copy, Check, Send, ArrowUpRight } from "lucide-react";
+import { personal, profiles } from "@/data/portfolio";
 import Reveal from "./Reveal";
 import SpotlightCard from "./SpotlightCard";
+import ProfileIcon from "./ProfileIcon";
 
 type ContactChannel = {
   id: string;
@@ -223,6 +224,38 @@ export default function Contact() {
             </SpotlightCard>
           </Reveal>
         </div>
+
+        {/* Developer & Competitive Programming Profiles */}
+        <Reveal delay={0.22}>
+          <div className="mt-10">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+              Developer &amp; Competitive Coding Profiles
+            </p>
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+              {profiles.map((p) => (
+                <a
+                  key={p.id}
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`glass group flex items-center justify-between gap-3 rounded-xl border border-white/12 px-4 py-3.5 transition-all hover:-translate-y-0.5 ${p.borderHover}`}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <ProfileIcon id={p.id} size={18} className={`shrink-0 ${p.accent}`} />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-bone">{p.label}</p>
+                      <p className="truncate text-[11px] text-muted">{p.handle}</p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    size={14}
+                    className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-bone"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -293,9 +293,65 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
+export type SocialProfile = {
+  id: "github" | "linkedin" | "codechef" | "codeforces" | "leetcode";
+  label: string;
+  handle: string;
+  href: string;
+  accent: string;
+  borderHover: string;
+};
+
+export const profiles: SocialProfile[] = [
+  {
+    id: "github",
+    label: "GitHub",
+    handle: "@VinayakAgarwal05",
+    href: "https://github.com/VinayakAgarwal05",
+    accent: "text-[#00f5d4]",
+    borderHover: "hover:border-[#00f5d4]/60 hover:bg-[#00f5d4]/10",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    handle: "vinayak-agarwal",
+    href: "https://www.linkedin.com/in/vinayak-agarwal-4155a442b",
+    accent: "text-[#38bdf8]",
+    borderHover: "hover:border-[#38bdf8]/60 hover:bg-[#38bdf8]/10",
+  },
+  {
+    id: "codechef",
+    label: "CodeChef",
+    handle: "vinayak_0503",
+    href: "https://www.codechef.com/users/vinayak_0503",
+    accent: "text-[#ffb703]",
+    borderHover: "hover:border-[#ffb703]/60 hover:bg-[#ffb703]/10",
+  },
+  {
+    id: "codeforces",
+    label: "Codeforces",
+    handle: "vinayakagarwalitis",
+    href: "https://codeforces.com/profile/vinayakagarwalitis",
+    accent: "text-[#ff66b2]",
+    borderHover: "hover:border-[#ff2e93]/60 hover:bg-[#ff2e93]/10",
+  },
+  {
+    id: "leetcode",
+    label: "LeetCode",
+    handle: "VinayakAgarwal0503",
+    href: "https://leetcode.com/u/VinayakAgarwal0503/",
+    accent: "text-[#c084fc]",
+    borderHover: "hover:border-[#8b5cf6]/60 hover:bg-[#8b5cf6]/10",
+  },
+];
+
 export const socials = [
   { label: "Mitra Live Demo", value: "mitra-iiitbh.onrender.com", href: "https://mitra-iiitbh.onrender.com" },
   { label: "GitHub", value: "github.com/VinayakAgarwal05", href: "https://github.com/VinayakAgarwal05" },
+  { label: "LinkedIn", value: "linkedin.com/in/vinayak-agarwal-4155a442b", href: "https://www.linkedin.com/in/vinayak-agarwal-4155a442b" },
+  { label: "CodeChef", value: "codechef.com/users/vinayak_0503", href: "https://www.codechef.com/users/vinayak_0503" },
+  { label: "Codeforces", value: "codeforces.com/profile/vinayakagarwalitis", href: "https://codeforces.com/profile/vinayakagarwalitis" },
+  { label: "LeetCode", value: "leetcode.com/u/VinayakAgarwal0503", href: "https://leetcode.com/u/VinayakAgarwal0503/" },
   { label: "Personal Email", value: personal.email, href: `mailto:${personal.email}` },
   { label: "IIITBH Email", value: personal.collegeEmail, href: `mailto:${personal.collegeEmail}` },
   { label: "Phone", value: personal.phoneFormatted, href: `tel:${personal.phone}` },

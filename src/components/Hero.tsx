@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
-import { personal } from "@/data/portfolio";
+import { personal, profiles } from "@/data/portfolio";
 import { PRELOAD_MS } from "@/lib/timing";
 import Portrait from "./Portrait";
+import ProfileIcon from "./ProfileIcon";
 
 const container = {
   hidden: {},
@@ -139,6 +140,25 @@ export default function Hero() {
             >
               C11 Ludo
             </a>
+          </motion.div>
+
+          {/* Coding & social profile pills */}
+          <motion.div
+            variants={item}
+            className="mt-5 flex flex-wrap items-center gap-2"
+          >
+            {profiles.map((p) => (
+              <a
+                key={p.id}
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-bone-dim transition-all hover:-translate-y-0.5 hover:text-bone ${p.borderHover}`}
+              >
+                <ProfileIcon id={p.id} size={13} className={p.accent} />
+                <span>{p.label}</span>
+              </a>
+            ))}
           </motion.div>
         </motion.div>
 
