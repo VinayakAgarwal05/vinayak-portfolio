@@ -144,8 +144,10 @@ export const skills: Skill[] = [
     pillHover: "hover:border-[#00f5d4]/60 hover:text-[#00f5d4] hover:bg-[#00f5d4]/10",
     items: [
       "C (C11)",
+      "C++",
       "TypeScript",
       "JavaScript (ES6+)",
+      "Python",
       "POSIX Sockets (sys/socket.h)",
       "Makefile & GCC",
       "Data Structures & Algorithms",
@@ -282,6 +284,14 @@ export const timeline: TimelineItem[] = [
     description:
       "Implemented complete rule-validated Chess and Ludo engines in zero-dependency C11—each featuring a native POSIX socket HTTP micro-server, AI opponents, terminal CLI mode, unit tests, and interactive web frontends.",
     type: "project",
+  },
+  {
+    period: "2026",
+    title: "SIH 2026 College-Level Qualifier — Technical Lead",
+    org: "Smart India Hackathon Internal Round • IIIT Bhagalpur",
+    description:
+      "Qualified at the college-level internal hackathon as Technical Lead of the team among 50+ participating teams with the SAARTHI AI welfare monitoring prototype.",
+    type: "milestone",
   },
   {
     period: "2026",

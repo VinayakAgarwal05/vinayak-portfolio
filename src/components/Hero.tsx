@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText, Sparkles } from "lucide-react";
 import { personal, profiles } from "@/data/portfolio";
 import { PRELOAD_MS } from "@/lib/timing";
 import Portrait from "./Portrait";
@@ -111,6 +111,17 @@ export default function Hero() {
               className="glass rounded-full border border-white/20 px-7 py-3.5 text-sm font-medium text-bone transition-colors hover:border-[#00f5d4]/60 hover:text-[#00f5d4]"
             >
               Get in Touch
+            </motion.a>
+            <motion.a
+              href="/Vinayak_Agarwal_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="glass inline-flex items-center gap-2 rounded-full border border-[#ff2e93]/35 px-6 py-3.5 text-sm font-medium text-bone transition-colors hover:border-[#ff2e93] hover:text-[#ff66b2]"
+            >
+              <FileText size={15} className="text-[#ff66b2]" />
+              Resume PDF
             </motion.a>
           </motion.div>
 
