@@ -118,24 +118,26 @@ export default function Hero() {
             variants={item}
             className="mt-8 flex flex-wrap items-center gap-2.5 text-xs text-muted"
           >
-            <span className="uppercase tracking-widest text-muted/80">Featured:</span>
+            <span className="uppercase tracking-widest text-muted/80">Live &amp; Builds:</span>
             <a
-              href="#projects"
-              className="rounded-full border border-[#00f5d4]/30 bg-[#00f5d4]/10 px-3 py-1 text-[#00f5d4] transition-transform hover:-translate-y-0.5"
+              href="https://mitra-iiitbh.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-[#00f5d4]/40 bg-[#00f5d4]/12 px-3 py-1 font-medium text-[#00f5d4] transition-transform hover:-translate-y-0.5"
             >
-              IIITBH Mitra
+              IIITBH Mitra ↗
             </a>
             <a
               href="#projects"
               className="rounded-full border border-[#8b5cf6]/35 bg-[#8b5cf6]/10 px-3 py-1 text-[#c084fc] transition-transform hover:-translate-y-0.5"
             >
-              Chess AI Arena
+              C11 Chess AI
             </a>
             <a
               href="#projects"
               className="rounded-full border border-[#ff2e93]/35 bg-[#ff2e93]/10 px-3 py-1 text-[#ff66b2] transition-transform hover:-translate-y-0.5"
             >
-              Ludo Tactix
+              C11 Ludo
             </a>
           </motion.div>
         </motion.div>

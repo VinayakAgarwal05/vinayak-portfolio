@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ExternalLink, FolderGit2 } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import Reveal from "./Reveal";
 import SpotlightCard from "./SpotlightCard";
@@ -15,35 +15,62 @@ export default function Projects() {
             Selected Work
           </p>
           <h2 className="max-w-2xl font-display text-3xl text-bone md:text-5xl">
-            Projects built with{" "}
-            <span className="text-gradient-brass">logic &amp; motion.</span>
+            Real products built with{" "}
+            <span className="text-gradient-brass">code &amp; craft.</span>
           </h2>
         </Reveal>
 
         <div className="mt-14 space-y-7">
           {projects.map((project, i) => (
             <Reveal key={project.id} delay={i * 0.08}>
-              <SpotlightCard
-                accent={project.glowColor}
-                className="p-6 md:p-9"
-              >
+              <SpotlightCard accent={project.glowColor} className="p-6 md:p-9">
                 <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.85fr]">
                   {/* Left: Project details */}
                   <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span
-                        className="rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
-                        style={{
-                          borderColor: `${project.accentColor}55`,
-                          color: project.accentColor,
-                          backgroundColor: `${project.accentColor}16`,
-                        }}
-                      >
-                        {project.badge}
-                      </span>
-                      <span className="text-xs font-medium text-muted">
-                        {project.year}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span
+                          className="rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
+                          style={{
+                            borderColor: `${project.accentColor}55`,
+                            color: project.accentColor,
+                            backgroundColor: `${project.accentColor}16`,
+                          }}
+                        >
+                          {project.badge}
+                        </span>
+                        <span className="text-xs font-medium text-muted">
+                          {project.year}
+                        </span>
+                      </div>
+
+                      {/* Real links (Live Demo / GitHub Repo) */}
+                      {(project.href || project.repo) && (
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          {project.href && (
+                            <a
+                              href={project.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="bg-gradient-prism shimmer-hover relative inline-flex items-center gap-1.5 overflow-hidden rounded-full px-4 py-1.5 text-xs font-semibold text-[#04020c] shadow-[0_0_20px_rgba(0,245,212,0.3)] transition-transform hover:scale-105"
+                            >
+                              <ExternalLink size={13} />
+                              {project.demoLabel || "Live Demo"}
+                            </a>
+                          )}
+                          {project.repo && (
+                            <a
+                              href={project.repo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-bone transition-colors hover:border-[#00f5d4]/60 hover:text-[#00f5d4]"
+                            >
+                              <FolderGit2 size={13} />
+                              GitHub
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     <h3 className="mt-4 font-display text-2xl font-semibold text-bone md:text-3xl">
@@ -92,7 +119,7 @@ export default function Projects() {
 
                   {/* Right: Animated visual preview */}
                   <div className="w-full">
-                    <ProjectVisuals id={project.id} />
+                    <ProjectVisuals id={project.id} href={project.href} />
                   </div>
                 </div>
               </SpotlightCard>

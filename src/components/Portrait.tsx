@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Sparkles, Crown, Dices, Cpu } from "lucide-react";
+import { Sparkles, Crown, Dices } from "lucide-react";
 import { personal } from "@/data/portfolio";
 import { PRELOAD_MS } from "@/lib/timing";
 
@@ -17,7 +17,7 @@ export default function Portrait() {
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: py * -14, y: px * 14 });
+    setTilt({ x: py * -12, y: px * 12 });
   };
 
   return (
@@ -29,26 +29,29 @@ export default function Portrait() {
         delay: PRELOAD_MS / 1000 + 0.15,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="relative mx-auto w-full max-w-[340px]"
+      className="relative mx-auto w-full max-w-[330px]"
       style={{ perspective: 1100 }}
     >
       {/* Floating outer badges */}
-      <motion.div
-        animate={{ y: [0, -8, 0], rotate: [0, 4, 0] }}
+      <motion.a
+        href="https://mitra-iiitbh.onrender.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        animate={{ y: [0, -8, 0], rotate: [0, 3, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        className="glass absolute -left-4 top-8 z-20 flex items-center gap-2 rounded-full border border-[#00f5d4]/40 px-3.5 py-1.5 text-xs font-medium text-bone shadow-lg"
+        className="glass absolute -left-4 top-8 z-20 flex items-center gap-2 rounded-full border border-[#00f5d4]/45 px-3.5 py-1.5 text-xs font-medium text-bone shadow-lg transition-colors hover:border-[#00f5d4]"
       >
         <Sparkles size={13} className="text-[#00f5d4]" />
         IIITBH Mitra
-      </motion.div>
+      </motion.a>
 
       <motion.div
-        animate={{ y: [0, 10, 0], rotate: [0, -4, 0] }}
+        animate={{ y: [0, 10, 0], rotate: [0, -3, 0] }}
         transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
         className="glass absolute -right-4 top-20 z-20 flex items-center gap-2 rounded-full border border-[#8b5cf6]/45 px-3.5 py-1.5 text-xs font-medium text-bone shadow-lg"
       >
         <Crown size={13} className="text-[#c084fc]" />
-        Chess AI
+        C11 Chess AI
       </motion.div>
 
       <motion.div
@@ -57,11 +60,11 @@ export default function Portrait() {
         className="glass absolute -bottom-3 right-6 z-20 flex items-center gap-2 rounded-full border border-[#ff2e93]/45 px-3.5 py-1.5 text-xs font-medium text-bone shadow-lg"
       >
         <Dices size={13} className="text-[#ff66b2]" />
-        Ludo Engine
+        C11 Ludo
       </motion.div>
 
       <motion.div
-        animate={{ y: [0, -14, 0] }}
+        animate={{ y: [0, -12, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       >
         <div
@@ -73,7 +76,7 @@ export default function Portrait() {
         >
           {/* Rotating chromatic conic halo */}
           <div
-            className="animate-spin-slow absolute -inset-3 rounded-[32px] opacity-80 blur-lg"
+            className="animate-spin-slow absolute -inset-3 rounded-[32px] opacity-85 blur-lg"
             style={{
               background:
                 "conic-gradient(from 0deg, #00f5d4, #8b5cf6, #ff2e93, #ffb703, #00f5d4)",
@@ -83,62 +86,35 @@ export default function Portrait() {
           <motion.div
             animate={{ rotateX: tilt.x, rotateY: tilt.y }}
             transition={{ type: "spring", stiffness: 150, damping: 14 }}
-            className="card-texture relative h-full w-full overflow-hidden rounded-3xl border border-white/20 bg-[#0b071c] shadow-[0_25px_70px_rgba(0,0,0,0.65)]"
+            className="relative h-full w-full overflow-hidden rounded-3xl border border-white/25 bg-[#0b071c] shadow-[0_25px_70px_rgba(0,0,0,0.65)]"
           >
             {personal.photo && imgOk ? (
-              <Image
-                src={personal.photo}
-                alt={personal.name}
-                fill
-                sizes="340px"
-                priority
-                className="object-cover transition-all duration-500 group-hover:scale-105"
-                onError={() => setImgOk(false)}
-              />
-            ) : (
-              <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-6">
-                {/* Inner vibrant mesh */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 opacity-65"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 20% 20%, rgba(0, 245, 212, 0.25), transparent 55%), radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.3), transparent 55%), radial-gradient(circle at 50% 85%, rgba(255, 46, 147, 0.28), transparent 55%)",
-                  }}
+              <>
+                <Image
+                  src={personal.photo}
+                  alt={`${personal.name} — ${personal.college} ${personal.branch}`}
+                  fill
+                  sizes="(max-width: 768px) 300px, 330px"
+                  priority
+                  className="scale-[1.08] object-cover object-[50%_42%] transition-transform duration-500 group-hover:scale-[1.12]"
+                  onError={() => setImgOk(false)}
                 />
-
-                {/* Animated orbital geometry */}
-                <div className="animate-spin-slow pointer-events-none absolute h-60 w-60 rounded-full border border-dashed border-[#00f5d4]/30" />
-                <div className="animate-spin-reverse pointer-events-none absolute h-44 w-44 rounded-full border border-[#ff2e93]/30" />
-
-                {/* Top pill */}
-                <div className="relative z-10 mb-5 flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium tracking-wider text-[#00f5d4]">
-                  <Cpu size={12} />
-                  B.TECH · MnC &apos;30
-                </div>
-
-                {/* Glowing Monogram */}
-                <div className="relative z-10 flex h-28 w-28 items-center justify-center rounded-2xl border border-white/20 bg-white/[0.06] shadow-[0_0_40px_rgba(139,92,246,0.35)] backdrop-blur-md">
-                  <span className="text-gradient-brass font-display text-5xl font-bold tracking-tight">
-                    {personal.initials}
+                {/* Subtle gradient scrim for legibility of bottom caption */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04020c]/85 via-transparent to-[#04020c]/15" />
+                <div className="absolute inset-x-0 bottom-0 z-10 p-5">
+                  <span className="inline-block rounded-full border border-[#00f5d4]/40 bg-[#04020c]/70 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#00f5d4] backdrop-blur-md">
+                    IIIT Bhagalpur · MnC &apos;30
                   </span>
-                </div>
-
-                {/* Identity footer inside card */}
-                <div className="relative z-10 mt-6 text-center">
-                  <p className="font-display text-xl font-medium text-bone">
+                  <p className="mt-1.5 font-display text-lg font-semibold text-bone">
                     {personal.name}
                   </p>
-                  <p className="mt-1 text-xs tracking-wide text-bone-dim">
-                    {personal.college}
-                  </p>
-                  <div className="mt-3 flex items-center justify-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#00f5d4]" />
-                    <span className="h-2 w-2 rounded-full bg-[#8b5cf6]" />
-                    <span className="h-2 w-2 rounded-full bg-[#ff2e93]" />
-                    <span className="h-2 w-2 rounded-full bg-[#ffb703]" />
-                  </div>
                 </div>
+              </>
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-ink-light to-void">
+                <span className="text-gradient-brass font-display text-5xl font-bold">
+                  {personal.initials}
+                </span>
               </div>
             )}
           </motion.div>
